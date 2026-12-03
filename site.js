@@ -1,0 +1,138 @@
+/* UCAN Film Studio · page behaviour on top of the scrollcraft engine.
+   The engine is untouched; everything bespoke lives here. */
+(function () {
+  'use strict';
+
+  ScrollCraft.mount(document.body);
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var root = document.documentElement;
+  var bar = document.getElementById('bar');
+  var live = document.getElementById('live');
+  var sw = document.getElementById('switcher');
+
+  /* ---- hero: a little pointer depth on the near and far planes ---------- */
+  var hero = document.querySelector('.hero');
+  if (hero && fine && !reduce) {
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    var step = function () {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      hero.style.setProperty('--mx', cx.toFixed(4));
+      hero.style.setProperty('--my', cy.toFixed(4));
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) requestAnimationFrame(step);
+      else running = false;
+    };
+    hero.addEventListener('pointermove', function (e) {
+      tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5;
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }, { passive: true });
+  }
+
+  /* ---- the switcher: scroll cuts the program, a tap takes over ---------- */
+  var NAMES = { 1: 'Cam 1 · Wide', 2: 'Cam 2 · Host', 3: 'Cam 3 · Close' };
+  // the run of show across the pinned act: [starts at progress, camera]
+  var SHOW = [[0, 1], [0.2, 2], [0.4, 3], [0.58, 1], [0.74, 2], [0.88, 3]];
+  var frames = sw.querySelectorAll('.pgm__screen img');
+  var btns = sw.querySelectorAll('.bus__btn');
+  var camLabel = document.getElementById('pgmCam');
+  var cutLabel = document.getElementById('cutCount');
+  var program = 1, cuts = 0, manualAt = -1, manualCam = 0;
+
+  function take(cam, counted) {
+    if (cam === program) return;
+    program = cam;
+    if (counted) { cuts += 1; cutLabel.textContent = String(cuts); }
+    for (var i = 0; i < frames.length; i++) frames[i].classList.toggle('is-on', +frames[i].dataset.cam === cam);
+    for (var j = 0; j < btns.length; j++) {
+      var on = +btns[j].dataset.cam === cam;
+      btns[j].classList.toggle('is-on', on);
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    camLabel.textContent = NAMES[cam];
+  }
+
+  function segmentAt(p) {
+    var s = 0;
+    for (var i = 0; i < SHOW.length; i++) if (p >= SHOW[i][0]) s = i;
+    return s;
+  }
+
+  var seg = 0;
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].addEventListener('click', function () {
+      manualAt = seg; manualCam = +this.dataset.cam;
+      take(manualCam, true);
+    });
+  }
+
+  /* ---- one scroll read for the bar, the lamp and the run of show -------- */
+  var ticking = false;
+  function read() {
+    ticking = false;
+    bar.classList.toggle('is-solid', scrollY > innerHeight * 0.9);
+
+    var r = live.getBoundingClientRect();
+    var onAir = r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5;
+    root.classList.toggle('is-onair', onAir);
+
+    var travel = Math.max(r.height - innerHeight, 1);
+    var p = Math.min(Math.max(-r.top / travel, 0), 1);
+    var s = segmentAt(p);
+    if (s !== seg) {
+      seg = s;
+      manualAt = -1;                       // scrolling on hands the desk back
+      take(SHOW[s][1], onAir);
+    } else if (manualAt !== seg && program !== SHOW[s][1]) {
+      take(SHOW[s][1], false);
+    }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true });
+  addEventListener('resize', read);
+  read();
+})();
+
+/* review fix: keyboard focus inside the sideways rail scrolls the page so the focused control is on screen */
+(function () {
+  var sec = document.getElementById('setups'); if (!sec) return;
+  var rail = sec.querySelector('.rail'); if (!rail) return;
+  rail.addEventListener('focusin', function (e) {
+    var r = e.target.getBoundingClientRect();
+    if (r.left >= 0 && r.right <= innerWidth) return;
+    var s = sec.getBoundingClientRect();
+    var travel = s.height - innerHeight; if (travel <= 0) return;
+    var span = rail.scrollWidth - innerWidth; if (span <= 0) return;
+    var x = e.target.offsetLeft, n = e.target.offsetParent;
+    while (n && n !== rail) { x += n.offsetLeft; n = n.offsetParent; }
+    var p = Math.min(Math.max((x + r.width / 2 - innerWidth / 2) / span, 0), 1);
+    scrollTo({ top: scrollY + s.top + p * travel, behavior: 'instant' });
+  });
+})();
+
+/* Quote form: send without leaving the page (added 2026-12-01) */
+(function () {
+  var form = document.getElementById('quoteForm');
+  if (!form) return;
+  var status = document.getElementById('quoteStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('send failed');
+        form.reset();
+        status.textContent = "Thanks. We'll reply by email.";
+      })
+      .catch(function () {
+        status.textContent = 'That didn’t send. Please email ';
+        var a = document.createElement('a');
+        a.href = 'mailto:hello@ucanfilm.ca';
+        a.textContent = 'hello@ucanfilm.ca';
+        status.appendChild(a);
+        status.appendChild(document.createTextNode('.'));
+      })
+      .finally(function () { btn.disabled = false; });
+  });
+})();

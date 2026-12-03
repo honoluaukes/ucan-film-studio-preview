@@ -1,0 +1,26 @@
+/* policy page (2026-11-27): a quiet reading page in the same room colours */
+.page-doc { background: var(--sc-canvas); color: var(--sc-ink); }
+.doc { max-width: 46rem; margin: 0 auto; padding: calc(var(--bar-h) + 3.5rem) var(--sc-gutter) 3rem; }
+.doc__eyebrow { margin: 0 0 1rem; color: var(--sc-ink-soft); font-size: .95rem; }
+.doc__eyebrow a { color: inherit; }
+.doc h1 { margin: 0 0 .6rem; text-wrap: balance; }
+.doc__date { margin: 0 0 2rem; color: var(--sc-ink-soft); font-family: var(--sc-font-mono); font-size: .85rem; letter-spacing: .02em; }
+.doc__summary { padding: 1.5rem 1.6rem; margin: 0 0 2.5rem; }
+.doc__summary h2 { margin: 0 0 1rem; font-family: var(--sc-font-display); font-size: 1.3rem; }
+.doc__ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.doc__ticks li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; align-items: start; }
+.doc__ticks svg { width: 1.3rem; height: 1.3rem; margin-top: .15rem; fill: none; stroke: var(--sc-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.doc a { color: var(--sc-ink); text-decoration-color: var(--sc-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.doc__intro { color: var(--sc-ink-soft); margin: 0 0 2.5rem; }
+.doc__sec { padding: 1.8rem 0; border-top: 1px solid var(--line); }
+.doc__sec h2 { margin: 0 0 .9rem; font-family: var(--sc-font-display); font-size: 1.35rem; font-weight: 600; }
+.doc__sec p { margin: 0 0 .9rem; color: var(--sc-ink-soft); }
+.doc__list { list-style: disc; margin: 0; padding-left: 1.2rem; display: grid; gap: .55rem; color: var(--sc-ink-soft); }
+.doc__list li::marker { color: var(--sc-accent); }
+.doc__tiers { margin: 0; display: grid; gap: .75rem; }
+.doc__tiers div { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--sc-r-md); background: color-mix(in oklab, var(--walnut) 45%, var(--sc-canvas)); }
+.doc__tiers dt { font-weight: 600; margin-bottom: .3rem; }
+.doc__tiers dd { margin: 0; color: var(--sc-ink-soft); }
+.doc__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
+.doc__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; max-width: 46rem; margin: 0 auto; padding: 1.2rem var(--sc-gutter) 2rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--sc-ink-soft); }
+.page-doc .bar { position: fixed; }
