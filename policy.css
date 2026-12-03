@@ -24,3 +24,5 @@
 .doc__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.5rem; }
 .doc__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; max-width: 46rem; margin: 0 auto; padding: 1.2rem var(--sc-gutter) 2rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--sc-ink-soft); }
 .page-doc .bar { position: fixed; }
+
+.foot__credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

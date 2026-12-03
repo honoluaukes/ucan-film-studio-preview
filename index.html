@@ -202,15 +202,34 @@
   <!-- 4 · REASSURANCE: flow + reveal (the quiet before the peak) -->
   <section class="sc-section kit" id="kit" data-sc-act="flow">
     <div class="sc-wrap kit__grid">
-      <div class="kit__media">
-        <figure class="kit__main" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-          <img src="photos/control-desk.jpg" alt="The control desk against a reclaimed wood wall, with the audio mixer, a monitor and a makeup mirror ringed with bulbs" loading="lazy" width="2000" height="1333">
-        </figure>
-        <div class="kit__strip" data-sc-in data-sc-stagger="60">
-          <img src="assets/camera-lens-sq.jpg" alt="A camera lens in close-up" loading="lazy" width="720" height="720">
-          <img src="assets/mic-softbox-sq.jpg" alt="A microphone on a boom arm under a softbox light" loading="lazy" width="720" height="720">
-          <img src="assets/mixer-desk-sq.jpg" alt="The audio mixer with lit pads and headphones" loading="lazy" width="720" height="720">
-          <img src="assets/gimbal-sq.jpg" alt="A camera gimbal beside a stage light" loading="lazy" width="720" height="720">
+      <div class="kit__media gallery" id="gallery" role="region" aria-roledescription="carousel" aria-label="Photos of the studio gear" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
+        <div class="gallery__track" tabindex="0" aria-label="Swipe or use the arrows to see each photo">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Control desk">
+            <img src="photos/control-desk.jpg" alt="The control desk against a reclaimed wood wall, with the audio mixer, a monitor and a makeup mirror ringed with bulbs" loading="lazy" width="2000" height="1333">
+          </figure>
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Camera">
+            <img src="photos/camera-lens.jpg" alt="A camera lens in close-up" loading="lazy" width="1600" height="1066">
+          </figure>
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Microphone and light">
+            <img src="photos/mic-softbox.jpg" alt="A microphone on a boom arm under a softbox light" loading="lazy" width="1600" height="1066">
+          </figure>
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Audio mixer">
+            <img src="photos/mixer-desk.jpg" alt="The audio mixer with lit pads and headphones" loading="lazy" width="1600" height="1066">
+          </figure>
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Gimbal">
+            <img src="photos/gimbal.jpg" alt="A camera gimbal beside a stage light" loading="lazy" width="1600" height="1066">
+          </figure>
+        </div>
+        <div class="gallery__bar">
+          <button class="gallery__arrow" type="button" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="gallery__thumbs">
+            <button class="gallery__thumb" type="button" data-slide="0" aria-label="Show photo 1: Control desk" aria-current="true"><img src="photos/control-desk.jpg" alt="" loading="lazy" width="2000" height="1333"></button>
+            <button class="gallery__thumb" type="button" data-slide="1" aria-label="Show photo 2: Camera"><img src="assets/camera-lens-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+            <button class="gallery__thumb" type="button" data-slide="2" aria-label="Show photo 3: Microphone and light"><img src="assets/mic-softbox-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+            <button class="gallery__thumb" type="button" data-slide="3" aria-label="Show photo 4: Audio mixer"><img src="assets/mixer-desk-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+            <button class="gallery__thumb" type="button" data-slide="4" aria-label="Show photo 5: Gimbal"><img src="assets/gimbal-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+          </div>
+          <button class="gallery__arrow" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
 
@@ -329,7 +348,7 @@
       </div>
 
       <div class="ledger" data-sc-in data-sc-stagger="70">
-        <section class="card ledger__group ledger__group--tall" aria-labelledby="r-rec">
+        <section class="ledger__group" aria-labelledby="r-rec">
           <h3 id="r-rec">Recording</h3>
           <dl>
             <div><dt>Three-camera recording<small>2-hour minimum</small></dt><dd>$150<i>/hour</i></dd></div>
@@ -341,7 +360,7 @@
           </dl>
         </section>
 
-        <section class="card ledger__group" aria-labelledby="r-stream">
+        <section class="ledger__group" aria-labelledby="r-stream">
           <h3 id="r-stream">Live stream</h3>
           <dl>
             <div><dt>One camera<small>2-hour minimum, to one platform</small></dt><dd>$250<i>/hour</i></dd></div>
@@ -349,7 +368,7 @@
           </dl>
         </section>
 
-        <section class="card ledger__group" aria-labelledby="r-edit">
+        <section class="ledger__group" aria-labelledby="r-edit">
           <h3 id="r-edit">Editing</h3>
           <dl>
             <div><dt>Three-camera podcast edit</dt><dd><em>from</em> $150<i>/episode</i></dd></div>
@@ -358,7 +377,7 @@
           </dl>
         </section>
 
-        <section class="card ledger__group ledger__group--wide" aria-labelledby="r-month">
+        <section class="ledger__group" aria-labelledby="r-month">
           <h3 id="r-month">Monthly</h3>
           <dl>
             <div><dt>YouTube production and management<small>6-month minimum. Expanded packages $4,500 to $5,000+ a month</small></dt><dd><em>from</em> $3,500<i>/month</i></dd></div>
@@ -453,40 +472,40 @@
       <div class="head head--faq" id="faq" data-sc-in>
         <h2 class="sc-display sc-display--lg">Questions people ask first.</h2>
       </div>
-      <dl class="faq" data-sc-in data-sc-stagger="50">
-        <div class="card faq__item">
-          <dt>What's included in a recording session?</dt>
-          <dd>The studio, three cameras, lighting, microphones, an operator, and your recorded source files.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>Do I need my own gear?</dt>
-          <dd>No. The cameras, lights and microphones are here, and the operator runs them. You can bring props, a laptop, your own drive or compatible memory cards.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>How many people can record together?</dt>
-          <dd>Up to four people can record a podcast at once.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>How do I get my files?</dt>
-          <dd>Every recording session includes your recorded source files. You're welcome to bring your own drive or compatible memory cards.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>Will I get an edited video right away?</dt>
-          <dd>A standard session gives you source files, and edits start from $150 an episode. With live editing, the operator switches cameras as you record, so you leave with one switched file after basic technical checks. It's a live-switched master, not full post-production.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>Can you make short clips?</dt>
-          <dd>Yes. We record vertical content at $120 an hour, with editing separate. The YouTube package includes up to 20 vertical cutdowns a month. We quote Shorts cut from a live-edited session separately.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>Can I use the studio for things other than podcasts?</dt>
-          <dd>Yes. You can record talking-head pieces, vertical video and YouTube videos here, or live stream to one platform.</dd>
-        </div>
-        <div class="card faq__item">
-          <dt>I've never recorded before. Is that a problem?</dt>
-          <dd>No. The operator handles cameras, lights and sound, and there's a teleprompter if you want your words in front of you. You sit down and talk.</dd>
-        </div>
-      </dl>
+      <div class="faq" data-sc-in>
+        <details class="faq__item">
+          <summary>What's included in a recording session?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>The studio, three cameras, lighting, microphones, an operator, and your recorded source files.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Do I need my own gear?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>No. The cameras, lights and microphones are here, and the operator runs them. You can bring props, a laptop, your own drive or compatible memory cards.</p>
+        </details>
+        <details class="faq__item">
+          <summary>How many people can record together?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>Up to four people can record a podcast at once.</p>
+        </details>
+        <details class="faq__item">
+          <summary>How do I get my files?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>Every recording session includes your recorded source files. You're welcome to bring your own drive or compatible memory cards.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Will I get an edited video right away?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>A standard session gives you source files, and edits start from $150 an episode. With live editing, the operator switches cameras as you record, so you leave with one switched file after basic technical checks. It's a live-switched master, not full post-production.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Can you make short clips?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>Yes. We record vertical content at $120 an hour, with editing separate. The YouTube package includes up to 20 vertical cutdowns a month. We quote Shorts cut from a live-edited session separately.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Can I use the studio for things other than podcasts?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>Yes. You can record talking-head pieces, vertical video and YouTube videos here, or live stream to one platform.</p>
+        </details>
+        <details class="faq__item">
+          <summary>I've never recorded before. Is that a problem?<svg class="faq__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+          <p>No. The operator handles cameras, lights and sound, and there's a teleprompter if you want your words in front of you. You sit down and talk.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -560,6 +579,7 @@
       <footer class="foot">
         <span>UCAN Film Studio · Calgary, Alberta</span>
         <a href="mailto:hello@ucanfilm.ca">hello@ucanfilm.ca</a>
+        <span class="foot__credit">Website by <a href="https://sealegsdigital.com">Sealegs Digital</a></span>
       </footer>
     </div>
   </section>
