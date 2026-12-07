@@ -173,3 +173,52 @@
     mark(0);
   }
 })();
+
+/* Running timecode (from the 18 Nov version, Dmytro's pick 2026-12-03): runs with the
+   scroll; the tally goes from STBY to REC once you scroll past the hero. */
+(function () {
+  var tcs = document.querySelectorAll('[data-tc]');
+  var state = document.querySelector('[data-state]');
+  if (!tcs.length) return;
+  var last = '', rolling = null, ticking = false;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function update() {
+    ticking = false;
+    var frames = Math.max(0, Math.round(scrollY / 6));
+    var f = frames % 24, s = Math.floor(frames / 24);
+    var str = '00:' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ':' + pad(f);
+    if (str !== last) { last = str; for (var i = 0; i < tcs.length; i++) tcs[i].textContent = str; }
+    var now = scrollY > innerHeight * 0.6;
+    if (now !== rolling) {
+      rolling = now;
+      document.documentElement.classList.toggle('is-rolling', now);
+      if (state) state.textContent = now ? 'REC' : 'STBY';
+    }
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
+/* Reviews carousel: arrows step one card; swipe and keyboard work natively. */
+(function () {
+  var box = document.getElementById('reviews'); if (!box) return;
+  var track = box.querySelector('.rvc__track');
+  var arrows = box.querySelectorAll('.gallery__arrow');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step() { var c = track.querySelector('.review'); return c ? c.getBoundingClientRect().width + 16 : track.clientWidth; }
+  function mark() {
+    arrows[0].disabled = track.scrollLeft < 4;
+    arrows[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  }
+  for (var i = 0; i < arrows.length; i++) arrows[i].addEventListener('click', function () {
+    track.scrollBy({ left: +this.dataset.dir * step(), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); }
+  });
+  track.addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+})();

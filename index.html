@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0907'/><circle cx='16' cy='16' r='6' fill='%23e02a2f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Outfit:wght@300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -49,7 +49,8 @@
     <a href="#rates">Rates</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn btn--red btn--sm" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
+  <span class="tc" aria-hidden="true"><i></i><b data-state>STBY</b><span data-tc>00:00:00:00</span></span>
+  <a class="btn btn--red btn--sm" href="https://app.acuityscheduling.com/schedule.php?owner=40978000" target="_blank" rel="noopener">Book a session</a>
 </header>
 
 <main id="top">
@@ -68,10 +69,10 @@
 
       <div class="hero__copy" data-sc-cue="0 0.56 0">
         <p class="sc-label hero__where">Video podcast studio · Calgary, Alberta</p>
-        <h1 class="sc-display hero__h1">Your show, shot in Calgary. We run the cameras.</h1>
+        <h1 class="sc-display hero__h1">Walk in.<br>Press <em>record.</em></h1>
         <p class="hero__sub">UCAN Film Studio is a video podcast and content studio with its own operator on cameras, lights and sound. You sit down and talk.</p>
         <div class="hero__actions">
-          <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
+          <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000" target="_blank" rel="noopener">Book a session</a>
           <a class="btn btn--ghost" href="#quote">Get a quote</a>
         </div>
         <p class="hero__price"><strong>$150</strong> an hour for three-camera recording. 2-hour minimum.</p>
@@ -90,8 +91,8 @@
   <section class="sc-section ways" id="ways" data-sc-act="flow">
     <div class="sc-wrap">
       <div class="head" data-sc-in>
-        <h2 class="sc-display sc-display--lg">Three ways in.</h2>
-        <p class="sc-lede">Rent the room by the hour, hand us an episode to finish, or have us run your channel. Prices are in Canadian dollars, before GST.</p>
+        <h2 class="sc-display sc-display--lg">Our most popular options.</h2>
+        <p class="sc-lede">Most people rent the room by the hour, hand us an episode to finish, or have us run their channel.</p>
       </div>
 
       <div class="ways__grid" data-sc-in data-sc-stagger="80">
@@ -99,7 +100,7 @@
           <figure class="way__img"><img src="photos/mic-armchair.jpg" alt="A studio microphone on a boom arm beside a cognac leather armchair" loading="lazy" width="2000" height="1333"></figure>
           <div class="way__body">
             <h3 class="way__name">Podcast and video recording</h3>
-            <p class="price"><span class="price__n">$150</span><span class="price__u">/hour</span><span class="price__note">2-hour minimum</span></p>
+            <p class="price"><span class="price__n">$150</span><span class="price__u">CAD /hour</span><span class="price__note">2-hour minimum</span></p>
             <ul class="ticks ticks--2">
               <li><svg><use href="#i-tick"/></svg>The studio</li>
               <li><svg><use href="#i-tick"/></svg>Three cameras</li>
@@ -108,14 +109,14 @@
               <li><svg><use href="#i-tick"/></svg>An operator</li>
               <li><svg><use href="#i-tick"/></svg>Your recorded source files</li>
             </ul>
-            <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
+            <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000" target="_blank" rel="noopener">Book a session</a>
           </div>
         </article>
 
         <article class="card way">
           <div class="way__body">
             <h3 class="way__name">Podcast production</h3>
-            <p class="price"><span class="price__from">from</span><span class="price__n">$450</span><span class="price__u">/episode</span></p>
+            <p class="price"><span class="price__from">from</span><span class="price__n">$450</span><span class="price__u">CAD /episode</span></p>
             <ul class="ticks">
               <li><svg><use href="#i-tick"/></svg>2 hours of three-camera recording</li>
               <li><svg><use href="#i-tick"/></svg>A basic edit ($150)</li>
@@ -127,7 +128,7 @@
         <article class="card way">
           <div class="way__body">
             <h3 class="way__name">YouTube production and management</h3>
-            <p class="price"><span class="price__from">from</span><span class="price__n">$3,500</span><span class="price__u">/month</span><span class="price__note">6-month minimum</span></p>
+            <p class="price"><span class="price__from">from</span><span class="price__n">$3,500</span><span class="price__u">CAD /month</span><span class="price__note">6-month minimum</span></p>
             <ul class="ticks ticks--2">
               <li><svg><use href="#i-tick"/></svg>4 long-form videos a month</li>
               <li><svg><use href="#i-tick"/></svg>Up to 20 vertical cutdowns</li>
@@ -141,21 +142,22 @@
           </div>
         </article>
       </div>
+      <p class="ways__note">Prices in CAD, plus GST.</p>
     </div>
   </section>
 
   <!-- 3 · APPETITE: pan -->
-  <section class="setups" id="setups" data-sc-act="pan" data-sc-span="4.2" data-sc-drift="#120b08">
+  <section class="setups" id="setups" data-sc-act="pan" data-sc-span="5.8" data-sc-drift="#120b08">
     <div data-sc-stage class="setups__stage">
       <div class="rail" data-sc-pan="0.02">
         <div class="rail__lead">
           <h2 class="sc-display sc-display--lg">One room, set up your way.</h2>
-          <p class="sc-lede">Three sets share the same floor. Tell us the show and we'll have the right one lit when you walk in.</p>
-          <p class="rail__fact"><svg><use href="#i-person"/></svg>Up to four people can record a podcast at once.</p>
+          <p class="sc-lede">The room changes with the show: the seats, the backdrop, the colour of the light, what's on the screen. Here are a few of the looks we've set up.</p>
         </div>
 
         <article class="set">
-          <figure class="set__img"><img src="photos/lounge-guests.jpg" alt="The Lounge during a real show: two guests talking in the cognac leather armchairs, a walnut slat wall and a lit display behind" loading="lazy" width="2000" height="1125"></figure>
+          <figure class="set__img"><img src="photos/lounge-guests.jpg" alt="The Lounge during a real show: two guests talking in the cognac leather armchairs, a walnut slat wall and a lit display behind" loading="lazy" width="2000" height="1125">
+            <span class="vfx" aria-hidden="true"><span class="vfx__rec"><i></i>REC</span><span class="vfx__tc" data-tc>00:00:00:00</span><span class="vfx__id">LOOK 01</span></span></figure>
           <div class="set__cap card">
             <h3 class="set__name">The Lounge</h3>
             <p class="set__what">Two cognac leather armchairs, a walnut slat wall and a display behind.</p>
@@ -167,7 +169,8 @@
         </article>
 
         <article class="set">
-          <figure class="set__img"><img src="photos/table-wide.jpg" alt="The Round Table: a dark table with microphones, two red lamps and a large lit screen behind, with blue and red accent lights" loading="lazy" width="2000" height="1333"></figure>
+          <figure class="set__img"><img src="photos/table-neon.jpg" alt="The Round Table: a dark oval table with microphones and a silver globe, two red lamps, neon headphones and the UCAN Film Studio logo glowing on a blue brick backdrop" loading="lazy" width="2000" height="1333">
+            <span class="vfx" aria-hidden="true"><span class="vfx__rec"><i></i>REC</span><span class="vfx__tc" data-tc>00:00:00:00</span><span class="vfx__id">LOOK 02</span></span></figure>
           <div class="set__cap card">
             <h3 class="set__name">The Round Table</h3>
             <p class="set__what">A table with a big screen, lamps and colour accent lights behind.</p>
@@ -179,7 +182,34 @@
         </article>
 
         <article class="set">
-          <figure class="set__img"><img src="photos/solo-setup.jpg" alt="Solo to camera: the studio's founder speaking at the desk in front of a dark curtain" loading="lazy" width="1600" height="860"></figure>
+          <figure class="set__img"><img src="photos/lounge-redblue.jpg" alt="The leather armchairs lit with red and blue against the slat wall, cameras on tripods either side and the UCAN Film Studio logo on the screen behind" loading="lazy" width="2000" height="1333">
+            <span class="vfx" aria-hidden="true"><span class="vfx__rec"><i></i>REC</span><span class="vfx__tc" data-tc>00:00:00:00</span><span class="vfx__id">LOOK 03</span></span></figure>
+          <div class="set__cap card">
+            <h3 class="set__name">Red and blue</h3>
+            <p class="set__what">The same armchairs, with red and blue light on the slat wall.</p>
+            <ul class="ticks ticks--row">
+              <li><svg><use href="#i-tick"/></svg>Interviews</li>
+              <li><svg><use href="#i-tick"/></svg>Moodier shows</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="set">
+          <figure class="set__img"><img src="photos/armchair-red.jpg" alt="One leather armchair with a microphone on a boom arm, a silver globe beside it and a red-lit slat wall behind" loading="lazy" width="2000" height="1333">
+            <span class="vfx" aria-hidden="true"><span class="vfx__rec"><i></i>REC</span><span class="vfx__tc" data-tc>00:00:00:00</span><span class="vfx__id">LOOK 04</span></span></figure>
+          <div class="set__cap card">
+            <h3 class="set__name">One chair</h3>
+            <p class="set__what">A single armchair and microphone, lit warm.</p>
+            <ul class="ticks ticks--row">
+              <li><svg><use href="#i-tick"/></svg>Solo episodes</li>
+              <li><svg><use href="#i-tick"/></svg>Voice-over</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="set">
+          <figure class="set__img"><img src="photos/solo-setup.jpg" alt="Solo to camera: the studio's founder speaking at the desk in front of a dark curtain" loading="lazy" width="1600" height="860">
+            <span class="vfx" aria-hidden="true"><span class="vfx__rec"><i></i>REC</span><span class="vfx__tc" data-tc>00:00:00:00</span><span class="vfx__id">LOOK 05</span></span></figure>
           <div class="set__cap card">
             <h3 class="set__name">Solo to camera</h3>
             <p class="set__what">One person at the desk, a dark curtain and a teleprompter.</p>
@@ -191,9 +221,10 @@
         </article>
 
         <div class="rail__end">
-          <p class="sc-display sc-display--md">Not sure which set fits?</p>
-          <p class="sc-body">Tell us about the show when you book. We'll suggest one.</p>
-          <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
+          <div class="swatches" aria-hidden="true"><i style="background:#141110"></i><i style="background:#7a1418"></i><i style="background:#8a5a3a"></i><i style="background:#1e4e7a"></i></div>
+          <p class="sc-display sc-display--md">More ways to dress it.</p>
+          <p class="sc-body">Change the colour of the lights. Put your logo on the screen behind you. Tell us the vibe you're after and we'll tell you how we'll build it.</p>
+          <a class="btn btn--red" href="#quote">Tell us about your show</a>
         </div>
       </div>
     </div>
@@ -273,7 +304,7 @@
             <p data-sc-cue="0.26 0.62">The operator switches between them while you talk.</p>
             <p data-sc-cue="0.58 1 0.3 0">You leave with one switched, ready-to-publish video file after basic technical checks.</p>
           </div>
-          <p class="price live__price"><span class="price__n">$250</span><span class="price__u">/hour</span><span class="price__note">2-hour minimum recommended</span></p>
+          <p class="price live__price"><span class="price__n">$250</span><span class="price__u">CAD /hour</span><span class="price__note">2-hour minimum</span></p>
         </div>
 
         <div class="switcher" id="switcher" role="group" aria-label="Three-camera switcher. Choose a camera to cut the program monitor.">
@@ -311,15 +342,15 @@
   </section>
 
   <!-- 6 · CLARITY: flow -->
-  <section class="sc-section sc-section--after-pin rates" id="rates" data-sc-act="flow">
+  <section class="sc-section sc-section--after-pin rates" data-sc-act="flow">
     <div class="sc-wrap">
       <figure class="booth" data-sc-in data-sc-stagger="70">
         <div class="booth__row">
           <img src="photos/switcher-tablet-4095.jpg" alt="The operator's tablet showing all three camera feeds during a two-guest show in the Lounge" loading="lazy" width="1050" height="1400">
-          <img src="photos/switcher-tablet-4093.jpg" alt="The switcher tablet on the control desk, with the Lounge set lit up behind it" loading="lazy" width="1050" height="1400">
-          <img src="photos/switcher-tablet-4098.jpg" alt="Headphones resting beside the switcher tablet during a recording" loading="lazy" width="1050" height="1400">
+          <img src="photos/switcher-tablet-4093.jpg" alt="The operator's tablet on the control desk, with the Lounge set lit up behind it" loading="lazy" width="1050" height="1400">
+          <img src="photos/switcher-tablet-4098.jpg" alt="Headphones resting beside the operator's tablet during a recording" loading="lazy" width="1050" height="1400">
         </div>
-        <figcaption>The switcher on the operator's tablet, during a real show.</figcaption>
+        <figcaption>All three cameras on the operator's tablet, during a real show.</figcaption>
       </figure>
       <div class="plain" data-sc-in data-sc-stagger="70">
         <div class="card plain__box">
@@ -342,7 +373,7 @@
         </div>
       </div>
 
-      <div class="head head--rates" data-sc-in>
+      <div class="head head--rates" id="rates" data-sc-in>
         <h2 class="sc-display sc-display--lg">Every rate, on one page.</h2>
         <p class="sc-lede">All prices in Canadian dollars, before GST.</p>
       </div>
@@ -354,7 +385,7 @@
             <div><dt>Three-camera recording<small>2-hour minimum</small></dt><dd>$150<i>/hour</i></dd></div>
             <div><dt>Three-camera day, 8 hours</dt><dd>$1,050</dd></div>
             <div><dt>Three-camera day, 10 hours</dt><dd>$1,300</dd></div>
-            <div><dt>Three-camera recording with live editing</dt><dd>$250<i>/hour</i></dd></div>
+            <div><dt>Three-camera recording with live editing<small>2-hour minimum</small></dt><dd>$250<i>/hour</i></dd></div>
             <div><dt>One camera plus teleprompter<small>$100/hour from the third booked hour</small></dt><dd>$120<i>/hour</i></dd></div>
             <div><dt>Vertical content recording<small>$100/hour from the third booked hour. Editing separate</small></dt><dd>$120<i>/hour</i></dd></div>
           </dl>
@@ -387,13 +418,13 @@
       </div>
 
       <div class="rates__cta" data-sc-in>
-        <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
+        <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000" target="_blank" rel="noopener">Book a session</a>
         <a class="btn btn--ghost" href="#quote">Get a quote</a>
       </div>
     </div>
   </section>
 
-  <!-- 7 · TRUST: pin. The figures arrive whole: a number that ticks up shows false values on the way. -->
+  <!-- 7 · TRUST: pin. The figures count up in the first moment of the pin (v1 idea, 2026-12-03), so they sit whole for most of it. -->
   <section class="proof" id="about" data-sc-act="pin" data-sc-span="1.6" data-sc-drift="#140c08">
     <div data-sc-stage class="proof__stage">
       <img class="proof__ground" src="photos/control-desk-wide.jpg" alt="" loading="lazy" width="2000" height="1333">
@@ -404,11 +435,11 @@
           <figcaption><b>Dmytro Hospodinov</b>Founder</figcaption>
         </figure>
         <div class="proof__copy">
-          <h2 class="sc-display sc-display--lg">Built by a radio station, for its own shows.</h2>
-          <p class="sc-lede">UCAN Radio is a Calgary digital station heard across Canada. The same crew built this room to make their own programs. Now any Calgary creator or business can book it.</p>
+          <h2 class="sc-display sc-display--lg">Run by the team behind UCAN Radio.</h2>
+          <p class="sc-lede">UCAN Radio broadcasts from Calgary to listeners across Canada. The same crew records podcasts, YouTube shows and short-form video, for their own channels and for clients. They built this room for their own shows, and now they run it for yours.</p>
           <div class="stats" data-sc-cue="0.03 1 0.25 0">
-            <p class="stat"><span class="stat__n">13.5K</span><span class="stat__l">subscribers on UCAN Radio's YouTube channel</span></p>
-            <p class="stat"><span class="stat__n">3.4K</span><span class="stat__l">videos published there</span></p>
+            <p class="stat"><span class="stat__n"><span data-sc-count="0 13.5" data-sc-count-at="0.02 0.18">13.5</span>K</span><span class="stat__l">subscribers on UCAN Radio's YouTube channel</span></p>
+            <p class="stat"><span class="stat__n"><span data-sc-count="0 3,400" data-sc-count-at="0.02 0.18">3,400</span></span><span class="stat__l">videos published there</span></p>
           </div>
           <p class="proof__note">Channel figures read 10 November 2026.</p>
         </div>
@@ -423,23 +454,34 @@
         <h2 class="sc-display sc-display--lg">What people say about the room.</h2>
         <p class="reviews__score"><span class="reviews__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>5.0</b> from 26 Google reviews of UCAN Radio</p>
       </div>
-      <ul class="reviews" data-sc-in data-sc-stagger="70">
-        <li class="card review">
+      <div class="rvc" id="reviews" role="region" aria-roledescription="carousel" aria-label="Google reviews" data-sc-in>
+        <ul class="reviews rvc__track" tabindex="0" aria-label="Swipe or use the arrows to read more reviews">
+        <li class="card review" role="group" aria-roledescription="slide" aria-label="Review 1 of 4">
           <p class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
           <blockquote><p>Dmytro &amp; Ksenia are amazing hosts and have a good energy space. Would definitely recommend checking their space &amp; channel out.</p></blockquote>
           <p class="review__who">Amos R. <span>Google review</span></p>
         </li>
-        <li class="card review">
+        <li class="card review" role="group" aria-roledescription="slide" aria-label="Review 2 of 4">
           <p class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
           <blockquote><p>Functional and fantastic space with people who are businessmen and professionals. Thank you for the wonderful broadcast, Dmytro. I recommend it.</p></blockquote>
           <p class="review__who">Mykhailo Z. <span>Google review</span></p>
         </li>
-        <li class="card review">
+        <li class="card review" role="group" aria-roledescription="slide" aria-label="Review 3 of 4">
           <p class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
           <blockquote><p>Cool space, super team! Always happy to be a partner of UCan Radio</p></blockquote>
           <p class="review__who">Kseniia P. <span>Google review</span></p>
         </li>
-      </ul>
+        <li class="card review" role="group" aria-roledescription="slide" aria-label="Review 4 of 4">
+          <p class="review__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <blockquote><p>&hellip;The team is professional, and communication is smooth and efficient. I highly recommend working with them and look forward to future collaborations!</p></blockquote>
+          <p class="review__who">Anastasiia T. <span>Google review</span></p>
+        </li>
+        </ul>
+        <div class="rvc__bar">
+          <button class="gallery__arrow" type="button" data-dir="-1" aria-label="Previous review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="gallery__arrow" type="button" data-dir="1" aria-label="Next review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
       <p class="policy-link" data-sc-in><a href="https://www.google.com/maps/search/?api=1&amp;query=UCAN+Radio+Calgary" rel="noopener">Read all the reviews on Google</a></p>
 
       <div class="head head--after-reviews" data-sc-in>
@@ -558,23 +600,16 @@
   <!-- 9 · RESOLVE: pin, the room at rest -->
   <section class="close" id="book" data-sc-act="pin" data-sc-span="1.25" data-sc-drift="#0d0907">
     <div data-sc-stage class="close__stage">
-      <img class="close__ground" src="photos/lounge-wide-2.jpg" alt="" loading="lazy" width="1856" height="1029">
+      <img class="close__ground" src="photos/close-table-neon.jpg" alt="" loading="lazy" width="2000" height="1116">
       <div class="close__scrim" aria-hidden="true"></div>
       <div class="close__inner">
-        <h2 class="sc-display sc-display--lg close__h2">Pick a date. We'll have the room lit.</h2>
-        <div class="close__panels">
-          <div class="card close__panel">
-            <h3>Book a session</h3>
-            <p>Three-camera recording from $150 an hour, 2-hour minimum. A 50% deposit holds your date.</p>
-            <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000">Book a session</a>
-          </div>
-          <div class="card close__panel">
-            <h3>Get a quote</h3>
-            <p>For podcast production, YouTube management, monthly packages and advanced editing.</p>
-            <a class="btn btn--ghost" href="#quote">Get a quote</a>
-          </div>
+        <h2 class="sc-display sc-display--lg close__h2">Pick a time. We'll light the room.</h2>
+        <p class="close__sub">Tell us the setup you want and show up with something to say.</p>
+        <div class="close__actions">
+          <a class="btn btn--red" href="https://app.acuityscheduling.com/schedule.php?owner=40978000" target="_blank" rel="noopener">Book a session</a>
+          <a class="btn btn--ghost" href="#quote">Get a quote</a>
         </div>
-        <p class="close__note">Booking opens our online calendar. Arrival details come with your booking confirmation.</p>
+        <p class="close__note">Booking opens our online calendar in a new tab. Arrival details come with your booking confirmation.</p>
       </div>
       <footer class="foot">
         <span>UCAN Film Studio · Calgary, Alberta</span>
