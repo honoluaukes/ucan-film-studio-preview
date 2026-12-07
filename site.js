@@ -32,7 +32,7 @@
   /* ---- the switcher: scroll cuts the program, a tap takes over ---------- */
   var NAMES = { 1: 'Cam 1 · Wide', 2: 'Cam 2 · Host', 3: 'Cam 3 · Close' };
   // the run of show across the pinned act: [starts at progress, camera]
-  var SHOW = [[0, 1], [0.2, 2], [0.4, 3], [0.58, 1], [0.74, 2], [0.88, 3]];
+  var SHOW = [[0, 1], [0.28, 2], [0.6, 3]];   // one pass, cut on each line (Dave, 2026-12-07)
   var frames = sw.querySelectorAll('.pgm__screen img');
   var btns = sw.querySelectorAll('.bus__btn');
   var camLabel = document.getElementById('pgmCam');
