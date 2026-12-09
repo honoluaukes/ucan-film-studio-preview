@@ -335,7 +335,7 @@ img { height: auto; }
 .gallery__slide { flex: 0 0 100%; scroll-snap-align: start; }
 .gallery__slide img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .gallery__bar { display: flex; align-items: center; gap: .6rem; }
-.gallery__thumbs { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.gallery__thumbs { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
 .gallery__thumb {
   padding: 0; border: 1px solid var(--line); border-radius: var(--sc-r-md); overflow: hidden;
   background: none; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s;
@@ -752,3 +752,12 @@ img { height: auto; }
 
 /* live-editing lines in red so the change on each cut reads (Dave, 2026-12-07) */
 .live__lines p { color: #ff4a50; font-weight: 500; }
+
+/* live cut: the real switched clip after the pinned act (2026-12-09) */
+.livecut { padding-bottom: 0; }
+.livecut__inner { display: grid; justify-items: center; }
+.livecut__fig { margin: 0; width: min(100%, 60rem); display: grid; gap: .7rem; }
+.livecut__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--sc-line, rgba(255,255,255,.14)); }
+.livecut__cap { display: flex; align-items: baseline; gap: .6rem; line-height: 1.5; font-family: var(--sc-font-mono); font-size: .85rem; letter-spacing: .04em; color: var(--sc-ink-soft); }
+.livecut__cap .lamp { flex: none; transform: translateY(-.1em); }
+@media (max-width: 600px) { .livecut__cap { font-size: .78rem; } }

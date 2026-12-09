@@ -30,7 +30,7 @@
   }
 
   /* ---- the switcher: scroll cuts the program, a tap takes over ---------- */
-  var NAMES = { 1: 'Cam 1 · Wide', 2: 'Cam 2 · Host', 3: 'Cam 3 · Close' };
+  var NAMES = { 1: 'Cam 1 · Front', 2: 'Cam 2 · Side', 3: 'Cam 3 · Angle' };
   // the run of show across the pinned act: [starts at progress, camera]
   var SHOW = [[0, 1], [0.28, 2], [0.6, 3]];   // one pass, cut on each line (Dave, 2026-12-07)
   var frames = sw.querySelectorAll('.pgm__screen img');
@@ -221,4 +221,17 @@
   track.addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   mark();
+})();
+
+/* live cut clip: play while on screen, never for reduced motion (2026-12-09) */
+(function () {
+  var v = document.querySelector('.livecut__video');
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { v.controls = true; return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+      else v.pause();
+    });
+  }, { threshold: 0.4 }).observe(v);
 })();

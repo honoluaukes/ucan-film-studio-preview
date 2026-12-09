@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Outfit:wght@300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
-<link rel="stylesheet" href="styles.css?v=20261207i">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 </head>
 <body>
 
@@ -259,20 +259,23 @@
     <div class="sc-wrap kit__grid">
       <div class="kit__media gallery" id="gallery" role="region" aria-roledescription="carousel" aria-label="Photos of the studio gear" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
         <div class="gallery__track" tabindex="0" aria-label="Swipe or use the arrows to see each photo">
-          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Control desk">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="1 of 6: Control desk">
             <img src="photos/control-desk.jpg" alt="The control desk against a reclaimed wood wall, with the audio mixer, a monitor and a makeup mirror ringed with bulbs" loading="lazy" width="2000" height="1333">
           </figure>
-          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Camera">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="2 of 6: Camera">
             <img src="photos/camera-lens.jpg" alt="A camera lens in close-up" loading="lazy" width="1600" height="1066">
           </figure>
-          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Microphone and light">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="3 of 6: Microphone and light">
             <img src="photos/mic-softbox.jpg" alt="A microphone on a boom arm under a softbox light" loading="lazy" width="1600" height="1066">
           </figure>
-          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Audio mixer">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="4 of 6: Audio mixer">
             <img src="photos/mixer-desk.jpg" alt="The audio mixer with lit pads and headphones" loading="lazy" width="1600" height="1066">
           </figure>
-          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Gimbal">
-            <img src="photos/gimbal.jpg" alt="A camera gimbal beside a stage light" loading="lazy" width="1600" height="1066">
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="5 of 6: Live switcher">
+            <img src="photos/live-switcher-screen.jpg" alt="The live switcher screen: the program picture on top, three camera feeds below, audio levels at the side" loading="lazy" width="1206" height="804">
+          </figure>
+          <figure class="gallery__slide" role="group" aria-roledescription="slide" aria-label="6 of 6: On set">
+            <img src="photos/live-bts.jpg" alt="Behind the camera during a session: a guest waves from the leather armchair while the switcher tablet runs in the foreground" loading="lazy" width="1206" height="804">
           </figure>
         </div>
         <div class="gallery__bar">
@@ -282,7 +285,8 @@
             <button class="gallery__thumb" type="button" data-slide="1" aria-label="Show photo 2: Camera"><img src="assets/camera-lens-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
             <button class="gallery__thumb" type="button" data-slide="2" aria-label="Show photo 3: Microphone and light"><img src="assets/mic-softbox-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
             <button class="gallery__thumb" type="button" data-slide="3" aria-label="Show photo 4: Audio mixer"><img src="assets/mixer-desk-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
-            <button class="gallery__thumb" type="button" data-slide="4" aria-label="Show photo 5: Gimbal"><img src="assets/gimbal-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+            <button class="gallery__thumb" type="button" data-slide="4" aria-label="Show photo 5: Live switcher"><img src="assets/live-switcher-screen-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
+            <button class="gallery__thumb" type="button" data-slide="5" aria-label="Show photo 6: On set"><img src="assets/live-bts-sq.jpg" alt="" loading="lazy" width="720" height="720"></button>
           </div>
           <button class="gallery__arrow" type="button" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
@@ -325,34 +329,44 @@
         <div class="switcher" id="switcher" role="group" aria-label="Three-camera switcher. Choose a camera to cut the program monitor.">
           <figure class="pgm">
             <div class="pgm__screen">
-              <img data-cam="1" class="is-on" src="assets/founder-oncam-wide-1440.jpg" alt="Camera 1, wide: the founder in the left armchair of the Lounge with both chairs in frame" width="1440" height="810" loading="lazy">
-              <img data-cam="2" src="assets/founder-oncam-1440.jpg" alt="Camera 2, host: the founder in a leather armchair, seen from the side" width="1440" height="810" loading="lazy">
-              <img data-cam="3" src="assets/founder-oncam-2-1440.jpg" alt="Camera 3, close: the founder facing the camera in a leather armchair" width="1440" height="810" loading="lazy">
+              <img data-cam="1" class="is-on" src="assets/live-cam1-1440.jpg" alt="Camera 1, front: a guest in the leather armchair at the mic, facing the camera" width="1440" height="810" loading="lazy">
+              <img data-cam="2" src="assets/live-cam2-1440.jpg" alt="Camera 2, side: the same guest in profile at the mic, a globe and plant beside her" width="1440" height="810" loading="lazy">
+              <img data-cam="3" src="assets/live-cam3-1440.jpg" alt="Camera 3, angle: the same guest from a three-quarter view, shelves glowing behind" width="1440" height="810" loading="lazy">
             </div>
             <figcaption class="pgm__bar">
               <span class="pgm__tally"><span class="lamp lamp--on" aria-hidden="true"></span>Program</span>
-              <span class="pgm__cam" id="pgmCam" aria-live="polite">Cam 1 · Wide</span>
+              <span class="pgm__cam" id="pgmCam" aria-live="polite">Cam 1 · Front</span>
               <span class="pgm__cuts">Cuts <b id="cutCount">0</b></span>
             </figcaption>
           </figure>
 
           <div class="bus">
             <button type="button" class="bus__btn is-on" data-cam="1" aria-pressed="true">
-              <img src="assets/founder-oncam-wide-480.jpg" alt="" width="480" height="270" loading="lazy">
-              <span><b>Cam 1</b> Wide</span>
+              <img src="assets/live-cam1-480.jpg" alt="" width="480" height="270" loading="lazy">
+              <span><b>Cam 1</b> Front</span>
             </button>
             <button type="button" class="bus__btn" data-cam="2" aria-pressed="false">
-              <img src="assets/founder-oncam-480.jpg" alt="" width="480" height="270" loading="lazy">
-              <span><b>Cam 2</b> Host</span>
+              <img src="assets/live-cam2-480.jpg" alt="" width="480" height="270" loading="lazy">
+              <span><b>Cam 2</b> Side</span>
             </button>
             <button type="button" class="bus__btn" data-cam="3" aria-pressed="false">
-              <img src="assets/founder-oncam-2-480.jpg" alt="" width="480" height="270" loading="lazy">
-              <span><b>Cam 3</b> Close</span>
+              <img src="assets/live-cam3-480.jpg" alt="" width="480" height="270" loading="lazy">
+              <span><b>Cam 3</b> Angle</span>
             </button>
           </div>
           <p class="switcher__hint">Tap a camera to cut.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 5b · the real thing: a live-switched clip from a session -->
+  <section class="sc-section sc-section--after-pin livecut" data-sc-act="flow">
+    <div class="sc-wrap livecut__inner" data-sc-in>
+      <figure class="livecut__fig">
+        <video class="livecut__video" src="assets/live-cut.mp4" poster="assets/live-cut-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Nine seconds of a live-switched recording: the operator cuts from the side camera to the front camera to the angle camera"></video>
+        <figcaption class="livecut__cap"><span class="lamp lamp--on" aria-hidden="true"></span><span>A real session, straight off the switcher. Three cameras, cut live.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -598,6 +612,6 @@
 </main>
 
 <script src="scrollcraft.js"></script>
-<script src="site.js?v=20261207g"></script>
+<script src="site.js?v=20261209a"></script>
 </body>
 </html>
